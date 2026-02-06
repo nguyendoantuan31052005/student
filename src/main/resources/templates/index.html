@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Quản Lý Sinh Viên</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .main-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+        }
+        .table thead {
+            background-color: #f8f9fa;
+        }
+        .btn-add {
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+        .form-control {
+            border-radius: 8px;
+            padding: 10px;
+        }
+        .btn-action {
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="#">
+            <i class="bi bi-mortarboard-fill me-2"></i>STUDENT MANAGER
+        </a>
+        <div class="d-flex">
+            <a href="/api/students" target="_blank" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-code-slash me-1"></i> API JSON
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card main-card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold mb-4"><i class="bi bi-person-plus-fill me-2"></i>Thêm Sinh Viên</h5>
+                    <form th:action="@{/save}" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Họ và Tên</label>
+                            <input type="text" name="name" class="form-control" placeholder="Ví dụ: Nguyễn Văn A" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Địa chỉ Email</label>
+                            <input type="email" name="email" class="form-control" placeholder="name@example.com" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-add w-100">
+                            <i class="bi bi-check-circle-fill me-2"></i>Lưu Sinh Viên
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card main-card shadow-sm">
+                <div class="card-body p-0">
+                    <div class="p-4 d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-list-ul me-2"></i>Danh Sách Hiện Tại</h5>
+                        <span class="badge bg-primary rounded-pill" th:text="${listStudents.size() + ' sinh viên'}"></span>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="ps-4">ID</th>
+                                    <th>Thông tin sinh viên</th>
+                                    <th class="text-center">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="student : ${listStudents}">
+                                    <td class="ps-4">
+                                        <span class="text-muted fw-bold" th:text="'#' + ${student.id}"></span>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold text-dark" th:text="${student.name}"></div>
+                                        <div class="small text-muted" th:text="${student.email}"></div>
+                                    </td>
+                                    <td class="text-center">
+                                        <a th:href="@{/delete/{id}(id=${student.id})}" 
+                                           class="btn btn-outline-danger btn-action"
+                                           onclick="return confirm('Bạn có chắc chắn muốn xóa sinh viên này?')">
+                                            <i class="bi bi-trash3"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr th:if="${listStudents.empty}">
+                                    <td colspan="3" class="text-center py-5 text-muted">
+                                        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                        Chưa có sinh viên nào trong hệ thống.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
